@@ -1,0 +1,17 @@
+{
+  "name": "SNMGB2026-2028 — Prépa & veille culturelle",
+  "short_name": "SNMGB 2028",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#263b3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "description": "Espace de préparation B/L et veille culturelle trilingue."
+}

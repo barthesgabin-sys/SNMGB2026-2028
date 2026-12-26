@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263b3a">
+  <meta name="description" content="Espace personnel d'organisation et de préparation aux concours B/L — SNMGB 2026-2028.">
+  <title>SNMGB2026-2028 — Espace de travail</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SNMGB</strong><small>2026 — 2028</small></div></div>
+    <div class="side-label">ESPACE DE TRAVAIL</div>
+    <nav id="nav">
+      <button class="nav-link active" data-page="home"><span>⌂</span> Tableau de bord</button>
+      <button class="nav-link" data-page="planning"><span>▦</span> Planning</button>
+      <button class="nav-link" data-page="grades"><span>↗</span> Notes & DS</button>
+      <button class="nav-link" data-page="flashcards"><span>▤</span> Fiches de révision</button>
+      <button class="nav-link" data-page="library"><span>⌕</span> Lectures & culture</button>
+      <button class="nav-link" data-page="watch"><span>◉</span> Veille & ouverture culturelle</button>
+      <button class="nav-link" data-page="deadlines"><span>◷</span> Échéances</button>
+      <button class="nav-link" data-page="progress"><span>◎</span> Bilan & progression</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="goal-mini"><span class="eyebrow">CAP SUR 2028</span><strong>ENS Ulm · B/L</strong><p>Construire, comprendre, progresser.</p></div>
+      <button class="nav-link" id="exportBtn"><span>⇩</span> Exporter mes données</button>
+      <label class="nav-link import-label"><span>⇧</span> Importer une sauvegarde<input type="file" id="importFile" accept="application/json"></label>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+      <div><div class="eyebrow">TON ESPACE PERSONNEL</div><div class="top-title" id="pageTitle">Tableau de bord</div></div>
+      <div class="top-actions"><span class="save-status" id="saveStatus">● Sauvegarde locale active</span><button class="avatar" title="SNMGB">S</button></div>
+    </header>
+    <div class="content">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div><div class="eyebrow light">CPGE B/L · HYPOKHÂGNE</div><h1>Bonjour,<br><em>et bienvenue.</em></h1><p>Un espace clair pour organiser ton travail, suivre tes progrès et préparer progressivement les concours de 2028.</p></div>
+          <div class="hero-stamp"><span>OBJECTIF</span><strong>ENS<br>ULM</strong><small>CONCOURS 2028</small></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">VUE D'ENSEMBLE</div><h2>Cette semaine</h2></div><button class="btn btn-quiet" data-go="planning">Organiser →</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">✓</span><span class="stat-label">Séances terminées</span><strong id="statDone">0</strong><small id="statTasks">sur 0 séance prévue</small></article>
+          <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">Moyenne enregistrée</span><strong id="statAverage">—</strong><small>sur 20 · notes saisies</small></article>
+          <article class="stat-card"><span class="stat-icon">▤</span><span class="stat-label">Fiches de révision</span><strong id="statCards">0</strong><small>dans ta bibliothèque</small></article>
+          <article class="stat-card"><span class="stat-icon">◷</span><span class="stat-label">Échéances à venir</span><strong id="statDeadlines">0</strong><small>à ne pas oublier</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-head"><div><div class="eyebrow">À FAIRE</div><h3>Prochaines séances</h3></div><button class="text-btn" data-go="planning">Tout voir →</button></div><div id="homeTasks" class="task-list"></div></article>
+          <article class="panel focus-panel"><div class="eyebrow">TON CAP DE LA PÉRIODE</div><h3 id="homeGoal">Maîtriser les fondamentaux de chaque matière</h3><p>La régularité et la qualité du travail comptent davantage qu'une journée parfaite.</p><div class="progress-track"><div id="homeProgress" class="progress-fill"></div></div><small id="homeProgressText">0 % des séances réalisées</small><button class="btn btn-light" data-go="progress">Faire mon bilan</button></article>
+        </div>
+        <article class="panel"><div class="panel-head"><div><div class="eyebrow">DISCIPLINES</div><h3>Mon suivi par matière</h3></div></div><div class="subject-grid" id="subjectOverview"></div></article>
+        <div class="notice"><strong>Un conseil de méthode</strong><span>Après chaque cours, consacre un court moment à vérifier ce que tu as compris. Après chaque DS, analyse tes erreurs : connaissances, méthode, raisonnement ou gestion du temps.</span></div>
+      </section>
+
+      <section class="page" id="page-planning">
+        <div class="page-intro"><div class="eyebrow">ORGANISATION</div><h1>Mon planning</h1><p>Planifie tes séances, puis coche-les au fur et à mesure. Le planning est modifiable à tout moment.</p></div>
+        <article class="panel week-panel"><label class="field-label" for="weekGoal">OBJECTIF DE LA SEMAINE</label><input id="weekGoal" class="input" placeholder="Ex. Consolider les cours et avancer les dissertations"></article>
+        <div class="day-tabs" id="dayTabs"></div>
+        <article class="panel"><div class="panel-head"><h3 id="selectedDayTitle">Lundi</h3><span class="muted" id="dayCount"></span></div><div id="dayTasks" class="task-list"></div>
+          <form id="taskForm" class="form-grid">
+            <div class="field wide"><label for="taskTitle">Nouvelle séance</label><input id="taskTitle" class="input" required placeholder="Ex. Exercices sur les probabilités"></div>
+            <div class="field"><label for="taskSubject">Matière</label><select id="taskSubject" class="input"></select></div>
+            <div class="field"><label for="taskDuration">Durée prévue</label><select id="taskDuration" class="input"><option>20 min</option><option>30 min</option><option selected>45 min</option><option>1 heure</option><option>1 h 30</option><option>2 heures</option></select></div>
+            <div class="field"><label for="taskDay">Jour</label><select id="taskDay" class="input"></select></div>
+            <div class="field align-end"><button class="btn btn-primary" type="submit">+ Ajouter la séance</button></div>
+          </form>
+        </article>
+      </section>
+
+      <section class="page" id="page-grades">
+        <div class="page-intro"><div class="eyebrow">ÉVALUATIONS</div><h1>Notes & devoirs</h1><p>Enregistre tes résultats et garde une trace des enseignements tirés de chaque devoir.</p></div>
+        <div class="stats-grid two"><article class="stat-card"><span class="stat-label">Moyenne des notes saisies</span><strong id="gradeAverage">—</strong><small>ramenée sur 20, sans pondération</small></article><article class="stat-card"><span class="stat-label">Nombre de devoirs</span><strong id="gradeCount">0</strong><small>dans ton historique</small></article></div>
+        <article class="panel"><h3>Enregistrer un devoir</h3><form id="gradeForm" class="form-grid"><div class="field wide"><label for="gradeName">Nom du devoir</label><input id="gradeName" class="input" required placeholder="Ex. DS de mathématiques"></div><div class="field"><label for="gradeSubject">Matière</label><select id="gradeSubject" class="input"></select></div><div class="field"><label for="gradeDate">Date</label><input id="gradeDate" class="input" type="date" required></div><div class="field"><label for="gradeScore">Note obtenue</label><input id="gradeScore" class="input" type="number" min="0" step="0.25" required placeholder="12"></div><div class="field"><label for="gradeTotal">Barème</label><input id="gradeTotal" class="input" type="number" min="0.25" step="0.25" value="20" required></div><div class="field wide"><label for="gradeReview">Bilan / points à retravailler</label><textarea id="gradeReview" class="input" rows="3" placeholder="Ce qui a bien fonctionné, erreurs à corriger, méthode à revoir…"></textarea></div><div class="field wide"><button class="btn btn-primary">Enregistrer le résultat</button></div></form></article>
+        <article class="panel"><div class="panel-head"><h3>Historique</h3><span class="muted" id="gradeHistoryCount"></span></div><div id="gradeList" class="record-list"></div></article>
+      </section>
+
+      <section class="page" id="page-flashcards">
+        <div class="page-intro"><div class="eyebrow">MÉMORISATION ACTIVE</div><h1>Fiches de révision</h1><p>Transforme tes cours en questions courtes pour t'entraîner à retrouver les notions sans relire passivement.</p></div>
+        <article class="panel"><h3>Créer une fiche</h3><form id="cardForm" class="form-grid"><div class="field"><label for="cardSubject">Matière</label><select id="cardSubject" class="input"></select></div><div class="field wide"><label for="cardQuestion">Question / notion</label><input id="cardQuestion" class="input" required placeholder="Ex. Qu'est-ce qu'une problématique ?"></div><div class="field wide"><label for="cardAnswer">Réponse / explication</label><textarea id="cardAnswer" class="input" rows="4" required placeholder="Définition, explication, exemple, référence…"></textarea></div><div class="field wide"><button class="btn btn-primary">Créer ma fiche</button></div></form></article>
+        <div class="section-heading"><div><div class="eyebrow">TA BIBLIOTHÈQUE</div><h2 id="cardCount">Mes fiches</h2></div><select id="cardFilter" class="input compact"></select></div>
+        <div class="cards-grid" id="cardList"></div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><div class="eyebrow">CULTURE & RÉFÉRENCES</div><h1>Lectures & culture</h1><p>Construis une bibliothèque personnelle et conserve des références réutilisables dans tes copies.</p></div>
+        <article class="panel"><h3>Ajouter un ouvrage</h3><form id="bookForm" class="form-grid"><div class="field"><label for="bookTitle">Titre</label><input id="bookTitle" class="input" required placeholder="Titre de l'ouvrage"></div><div class="field"><label for="bookAuthor">Auteur</label><input id="bookAuthor" class="input" placeholder="Nom de l'auteur"></div><div class="field"><label for="bookSubject">Matière / thème</label><select id="bookSubject" class="input"></select></div><div class="field"><label for="bookStatus">Statut</label><select id="bookStatus" class="input"><option>À lire</option><option>En cours</option><option>Terminé</option></select></div><div class="field wide"><button class="btn btn-primary">Ajouter à ma bibliothèque</button></div></form></article>
+        <article class="panel"><div class="panel-head"><h3>Ma bibliothèque</h3><span class="muted" id="bookCount"></span></div><div id="bookList" class="record-list"></div></article>
+        <article class="panel"><h3>Carnet de références</h3><p class="muted">Pour chaque lecture, note les idées principales, les concepts, les citations courtes, les liens avec d'autres auteurs et les exemples réutilisables en dissertation.</p><textarea id="cultureNotes" class="input" rows="7" placeholder="Mes références, idées et rapprochements…"></textarea></article>
+      </section>
+
+
+      <section class="page" id="page-watch">
+        <div class="page-intro">
+          <div class="eyebrow">VEILLE TRILINGUE · CULTURE GÉNÉRALE</div>
+          <h1>Veille & ouverture culturelle</h1>
+          <p>Un rendez-vous léger pour comprendre l'actualité, écouter les débats et nourrir ta réflexion en français, en allemand et en anglais.</p>
+        </div>
+        <div class="watch-hero">
+          <div><span class="eyebrow light">TON RENDEZ-VOUS HEBDOMADAIRE</span><h2>Comprendre le monde,<br><em>dans trois langues.</em></h2><p>Les liens ci-dessous ouvrent les pages des médias pour retrouver leurs contenus les plus récents. Choisis un format selon ton temps disponible.</p></div>
+          <div class="watch-clock"><strong>5 · 15 · 30</strong><span>MINUTES</span></div>
+        </div>
+        <div class="watch-time-grid">
+          <article class="watch-time"><span>05 MIN</span><h3>Le tour d'horizon</h3><p>Parcours les titres et repère les sujets qui comptent.</p></article>
+          <article class="watch-time"><span>15 MIN</span><h3>Comprendre</h3><p>Lis un article de fond et compare deux regards nationaux.</p></article>
+          <article class="watch-time"><span>30 MIN</span><h3>Approfondir</h3><p>Ajoute un podcast, une vidéo ou un épisode historique.</p></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">SÉLECTION DES SOURCES</div><h2>Les trois espaces d'information</h2></div><span class="muted" id="watchWeek"></span></div>
+        <div class="watch-columns">
+          <article class="panel watch-country">
+            <div class="watch-country-head"><span class="watch-flag">🇫🇷</span><div><h3>France</h3><p>Politique · société · économie · culture</p></div></div>
+            <p class="watch-guide">Pour ta revue de semaine : repère une décision politique, un débat social, un indicateur économique et un fait culturel. Cherche ensuite un article d'analyse.</p>
+            <div class="watch-links">
+              <a href="https://www.franceinfo.fr/" target="_blank" rel="noopener">Franceinfo <span>Actualité en continu ↗</span></a>
+              <a href="https://www.lemonde.fr/" target="_blank" rel="noopener">Le Monde <span>Analyses et dossiers ↗</span></a>
+              <a href="https://www.radiofrance.fr/franceculture" target="_blank" rel="noopener">France Culture <span>Idées et débats ↗</span></a>
+              <a href="https://www.arte.tv/fr/" target="_blank" rel="noopener">ARTE <span>Culture et documentaires ↗</span></a>
+            </div>
+            <div class="watch-picks"><strong>À écouter / regarder</strong>
+              <a href="https://www.radiofrance.fr/franceculture/podcasts/le-cours-de-l-histoire" target="_blank" rel="noopener">Le Cours de l'histoire — histoire et sociétés ↗</a>
+              <a href="https://www.radiofrance.fr/franceculture/podcasts/les-pieds-sur-terre" target="_blank" rel="noopener">Les Pieds sur terre — récits de société ↗</a>
+              <a href="https://www.radiofrance.fr/franceculture/podcasts/affaires-etrangeres" target="_blank" rel="noopener">Affaires étrangères — géopolitique ↗</a>
+            </div>
+          </article>
+          <article class="panel watch-country">
+            <div class="watch-country-head"><span class="watch-flag">🇩🇪</span><div><h3>Deutschland</h3><p>Politik · Gesellschaft · Wirtschaft · Kultur</p></div></div>
+            <p class="watch-guide">Wähle ein Thema der Woche. Achte auf die Perspektiven der Parteien, die gesellschaftlichen Folgen und den Wortschatz der Kommentierung.</p>
+            <div class="watch-links">
+              <a href="https://www.tagesschau.de/" target="_blank" rel="noopener">tagesschau <span>Nachrichten ↗</span></a>
+              <a href="https://www.dw.com/de/" target="_blank" rel="noopener">Deutsche Welle <span>Hintergründe und Analysen ↗</span></a>
+              <a href="https://www.zeit.de/" target="_blank" rel="noopener">DIE ZEIT <span>Reportagen und Debatten ↗</span></a>
+              <a href="https://www.deutschlandfunk.de/" target="_blank" rel="noopener">Deutschlandfunk <span>Politik und Kultur ↗</span></a>
+            </div>
+            <div class="watch-picks"><strong>Zum Hören / Sehen</strong>
+              <a href="https://www.deutschlandfunk.de/podcast-der-tag-100.html" target="_blank" rel="noopener">Der Tag — die tägliche Einordnung ↗</a>
+              <a href="https://www.wdr.de/kultur/podcast/eine-stunde-history/" target="_blank" rel="noopener">Eine Stunde History — Geschichte ↗</a>
+              <a href="https://www.zeit.de/serie/zeit-geschichte" target="_blank" rel="noopener">ZEIT Geschichte — historische Perspektiven ↗</a>
+            </div>
+          </article>
+          <article class="panel watch-country">
+            <div class="watch-country-head"><span class="watch-flag">🇬🇧</span><div><h3>English-speaking world</h3><p>Politics · society · economics · culture</p></div></div>
+            <p class="watch-guide">Follow one UK story, one US story and one international issue. Compare editorial perspectives and note the assumptions behind each argument.</p>
+            <div class="watch-links">
+              <a href="https://www.bbc.com/news" target="_blank" rel="noopener">BBC News <span>UK and world news ↗</span></a>
+              <a href="https://www.theguardian.com/international" target="_blank" rel="noopener">The Guardian <span>Reporting and opinion ↗</span></a>
+              <a href="https://www.npr.org/sections/news/" target="_blank" rel="noopener">NPR <span>US news and society ↗</span></a>
+              <a href="https://www.economist.com/" target="_blank" rel="noopener">The Economist <span>Global analysis ↗</span></a>
+            </div>
+            <div class="watch-picks"><strong>Listen / watch</strong>
+              <a href="https://www.bbc.co.uk/programmes/b006qykl" target="_blank" rel="noopener">In Our Time — history, ideas and science ↗</a>
+              <a href="https://www.bbc.co.uk/programmes/p02nq0gn" target="_blank" rel="noopener">The Documentary — global stories ↗</a>
+              <a href="https://www.historyhit.com/podcast/the-ancients/" target="_blank" rel="noopener">The Ancients — ancient history ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">OUTILS DE LANGUE</div><h2>Vocabulaire C1 en contexte</h2></div><span class="muted">À relever dans tes lectures</span></div>
+        <div class="watch-columns vocabulary-grid">
+          <article class="panel"><div class="vocab-lang">🇫🇷 FRANÇAIS</div><h3>Nuancer et argumenter</h3><dl class="vocab-list"><dt>Une mesure controversée</dt><dd>Une décision qui suscite des désaccords importants.</dd><dt>Un arbitrage budgétaire</dt><dd>Un choix entre plusieurs priorités de dépenses.</dd><dt>Une fracture territoriale</dt><dd>Un écart durable entre territoires en matière d'accès ou de conditions de vie.</dd><dt>Un infléchissement</dt><dd>Un changement d'orientation, souvent progressif.</dd></dl></article>
+          <article class="panel"><div class="vocab-lang">🇩🇪 DEUTSCH</div><h3>Präzise Stellung nehmen</h3><dl class="vocab-list"><dt>die Weichen stellen</dt><dd>Die Voraussetzungen für eine künftige Entwicklung schaffen.</dd><dt>etwas in Frage stellen</dt><dd>Die Gültigkeit oder Berechtigung von etwas anzweifeln.</dd><dt>der Handlungsdruck</dt><dd>Die Dringlichkeit, auf eine Lage reagieren zu müssen.</dd><dt>eine Gratwanderung</dt><dd>Eine schwierige Balance zwischen widersprüchlichen Anforderungen.</dd></dl></article>
+          <article class="panel"><div class="vocab-lang">🇬🇧 ENGLISH</div><h3>Nuance and analysis</h3><dl class="vocab-list"><dt>to grapple with an issue</dt><dd>To try hard to understand or deal with a complex problem.</dd><dt>a contentious policy</dt><dd>A policy that causes disagreement or public debate.</dd><dt>to underscore a point</dt><dd>To emphasise that something is important.</dd><dt>a widening divide</dt><dd>A growing gap between groups, positions or outcomes.</dd></dl></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">MÉTHODE B/L</div><h2>Ton carnet de veille</h2></div></div>
+        <article class="panel">
+          <p class="muted">Après une lecture ou une écoute, conserve une trace courte : le fait, les acteurs, les notions, le débat et un lien possible avec le programme. Ces notes sont enregistrées dans ton navigateur.</p>
+          <div class="form-grid">
+            <div class="field"><label for="watchDate">Date</label><input id="watchDate" class="input" type="date"></div>
+            <div class="field"><label for="watchLanguage">Langue</label><select id="watchLanguage" class="input"><option>Français</option><option>Deutsch</option><option>English</option></select></div>
+            <div class="field"><label for="watchTopic">Thème</label><select id="watchTopic" class="input"><option>Politique</option><option>Économie</option><option>Société</option><option>Histoire</option><option>Culture</option><option>Géopolitique</option><option>Sciences</option></select></div>
+            <div class="field"><label for="watchSource">Média / source</label><input id="watchSource" class="input" placeholder="Nom du journal, podcast…"></div>
+            <div class="field wide"><label for="watchNotes">Faits, concepts, vocabulaire et rapprochements</label><textarea id="watchNotes" class="input" rows="5" placeholder="Ce que je retiens…"></textarea></div>
+            <div class="field wide"><button class="btn btn-primary" id="saveWatchNote" type="button">Enregistrer dans mon carnet</button></div>
+          </div>
+          <div class="watch-notes-list" id="watchNotesList"></div>
+        </article>
+        <div class="notice"><strong>Actualisation</strong><span>Les liens des médias mènent à leurs pages en ligne, où leurs contenus sont renouvelés. Cette version ne récupère pas encore automatiquement les titres de la semaine : elle évite ainsi d'afficher des informations périmées comme des nouveautés. Le carnet de veille, lui, est sauvegardé localement avec tes autres données.</span></div>
+      </section>
+
+      <section class="page" id="page-deadlines">
+        <div class="page-intro"><div class="eyebrow">CALENDRIER</div><h1>Échéances</h1><p>Centralise les devoirs maison, DS, concours blancs, lectures et dates importantes.</p></div>
+        <article class="panel"><h3>Ajouter une échéance</h3><form id="deadlineForm" class="form-grid"><div class="field wide"><label for="deadlineTitle">Intitulé</label><input id="deadlineTitle" class="input" required placeholder="Ex. Dissertation à rendre"></div><div class="field"><label for="deadlineDate">Date limite</label><input id="deadlineDate" class="input" type="date" required></div><div class="field"><label for="deadlineSubject">Matière</label><select id="deadlineSubject" class="input"></select></div><div class="field wide"><button class="btn btn-primary">Ajouter l'échéance</button></div></form></article>
+        <article class="panel"><div class="panel-head"><h3>À venir</h3><span class="muted" id="deadlineCount"></span></div><div id="deadlineList" class="record-list"></div></article>
+        <div class="notice"><strong>Rappels</strong><span>Les échéances sont conservées dans ce navigateur. Cette version ne déclenche pas encore de notifications automatiques.</span></div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><div class="eyebrow">RECUL & PROGRESSION</div><h1>Bilan personnel</h1><p>Prends régulièrement du recul sur ta méthode, tes acquis et tes priorités.</p></div>
+        <article class="panel"><h3>Mon cap actuel</h3><div class="field"><label for="mainGoal">Objectif prioritaire</label><textarea id="mainGoal" class="input" rows="2"></textarea></div><div class="field"><label for="availability">Disponibilité cette semaine</label><select id="availability" class="input"><option>Variable</option><option>Faible cette semaine</option><option>Modérée cette semaine</option><option>Importante cette semaine</option></select></div></article>
+        <div class="stats-grid two"><article class="stat-card"><span class="stat-label">Séances terminées</span><strong id="progressDone">0 / 0</strong><small>selon ton planning</small></article><article class="stat-card"><span class="stat-label">Fiches créées</span><strong id="progressCards">0</strong><small>dans ta bibliothèque</small></article></div>
+        <article class="panel"><h3>Mon bilan de la semaine</h3><textarea id="weeklyReview" class="input" rows="8" placeholder="Mes réussites…&#10;&#10;Mes difficultés…&#10;&#10;Les notions à retravailler…&#10;&#10;Mon objectif pour la semaine prochaine…"></textarea><div class="panel-actions"><button class="btn btn-primary" id="copyReview">Copier mon bilan</button></div></article>
+        <article class="panel"><h3>Progression par matière</h3><div id="progressSubjects" class="progress-subjects"></div></article>
+      </section>
+      <footer>SNMGB2026-2028 <span>·</span> Espace personnel de préparation B/L <span>·</span> Tes données restent dans ton navigateur.</footer>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
